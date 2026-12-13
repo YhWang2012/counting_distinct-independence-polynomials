@@ -1,0 +1,8 @@
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.lean text eol=lf
+lakefile.toml text eol=lf
+lake-manifest.json text eol=lf
+lean-toolchain text eol=lf
+verification.log text eol=lf
+*.md text eol=lf

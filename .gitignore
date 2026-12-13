@@ -1,0 +1,12 @@
+/.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+*.log
+!/verification.log
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,89 @@
+Independent polynomial count | clean project build
+Linux x86_64
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Mathlib revision
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lake build
+✔ [18250/18266] Built Basic (1.5s)
+✔ [18252/18266] Built Counting (1.8s)
+✔ [18254/18266] Built Clique (2.1s)
+✔ [18256/18266] Built Decode (2.5s)
+✔ [18258/18266] Built Growth (1.8s)
+✔ [18260/18266] Built Blocks (2.2s)
+✔ [18262/18266] Built Encoding (2.1s)
+✔ [18264/18266] Built MainResult (2.4s)
+Build completed successfully (18266 jobs).
+lake env lean Audit.lean
+def IP.ind : {V : Type} → [Fintype V] → SimpleGraph V → (V → Prop) → Polynomial ℕ :=
+fun {V} [Fintype V] G p => ∑ s, if (∀ v ∈ s, p v) ∧ G.IsIndepSet ↑s then Polynomial.X ^ s.card else 0
+def IP.ip : {V : Type} → [Fintype V] → SimpleGraph V → Polynomial ℕ :=
+fun {V} [Fintype V] G => IP.ind G fun x => True
+def IP.D : ℕ → ℕ :=
+fun n => Nat.card ↑(Set.range IP.ip)
+IP.D_lower_general (n a c : ℕ) (h : 2 * a + 3 * c ≤ n + 3) : 2 ^ (a * c) ≤ IP.D n
+IP.finite_bounds (n : ℕ) : 2 ^ ((n + 3) / 4 * ((n + 3) / 6)) ≤ IP.D n ∧ IP.D n ≤ 2 ^ n.choose 2
+IP.lower_exponent (n : ℕ) : (n - 2) ^ 2 ≤ 24 * ((n + 3) / 4 * ((n + 3) / 6))
+IP.log_D_theta : (fun n => Real.log ↑(IP.D n)) =Θ[Filter.atTop] fun n => ↑n ^ 2
+'IP.ip_comap_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.ind_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.ind_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.pair_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.ip_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.ip_graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.D_lower_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.D_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.D_upper_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IP.lower_exponent' depends on axioms: [propext, Quot.sound]
+'IP.log_D_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256
+49186b271ba889adc4c0df4d7ae249b04b9872c62d14b87c3248f6fe195f27e8  Audit.lean
+1c9e58c7dc8ad4ab7ba81bbe239bde825b5938562f9145ff379d664de0e1d0b9  Basic.lean
+288d7a8809fecf245bb14b8aeb2ad764348f0fa252af830248b227676e6ba9cc  Blocks.lean
+a84b8ba9aba1144f7cd12de959fabf05790639f882ae7cfdb6056cb41cb7e930  Clique.lean
+30e7a97eea65824735d125afdd460d3142213cb0fe0a066197eb99c5af2c7927  Counting.lean
+c5d1551bb9875f96d696624efe3ef624dc03aae019a49636f536b2ec12c7e99a  Decode.lean
+b65e7dcdb0ec6487e6b57cb13f663801f06180a76946174feabd21de4a0b5497  Encoding.lean
+b1d8bec77ed1bd6478ba66a893ce28c7f6b74ff8adc781e4a59b09f990dd4550  Growth.lean
+11c7bc7aa8c0ff58e683e03fe0839f48a03d7517ac1fe0ea1df92c84baa45237  MainResult.lean
+e6163d52dffa32c89e26d7dd625c53a4749cd8df02bd9411e82b81a150fd4d91  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+61b37f93d6f1ed3f12d1f0e68e95edcb46a287d525589df2aba4c40e96d74ac4  lake-manifest.json
+Lean kernel replay of project declarations, with imports
+lake env leanchecker -v Basic
+replaying Basic
+Basic exit status 0
+lake env leanchecker -v Clique
+replaying Clique
+Clique exit status 0
+lake env leanchecker -v Blocks
+replaying Blocks
+Blocks exit status 0
+lake env leanchecker -v Counting
+replaying Counting
+Counting exit status 0
+lake env leanchecker -v Decode
+replaying Decode
+Decode exit status 0
+lake env leanchecker -v Encoding
+replaying Encoding
+Encoding exit status 0
+lake env leanchecker -v Growth
+replaying Growth
+Growth exit status 0
+lake env leanchecker -v MainResult
+replaying MainResult
+MainResult exit status 0
+Dependency revisions
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+All replay commands succeeded.
